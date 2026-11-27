@@ -6,7 +6,7 @@
 
 在 DeepSeek Harness（DSH）里打开 **Meeting-Anywhere**，把讨论录下来。散会后，按说话人回听原声，把决定和待办整理成纪要。几天后有人追问，还可以把那场会议的转写带进正在聊的对话。
 
-**[下载 v0.1.8 安装包](https://github.com/lonelycrab888/dsh-meeting-anywhere/releases/download/v0.1.8/dsh-meeting-anywhere-0.1.8.tgz)** · [录下第一场会议](#录下第一场会议)
+[录下第一场会议](#录下第一场会议)
 
 ## 录下第一场会议
 
