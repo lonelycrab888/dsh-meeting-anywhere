@@ -15,7 +15,7 @@
 1. 在桌面端打开「插件 → 添加插件」，输入安装包的绝对路径并启用。Web 端需要 Node.js 24 或更新版本，通过 CLI 安装和启动。
 
    ```sh
-   dsh plugin --profile web add /absolute/path/to/dsh-meeting-anywhere-0.2.3.tgz
+   dsh plugin --profile web add /absolute/path/to/dsh-meeting-anywhere-0.2.4.tgz
    dsh web
    ```
 
@@ -62,7 +62,18 @@
 
 「实时转写」默认关闭。在转写模式下开启它，录音时每 30 秒额外调用一次 ASR，用于显示文字预览。正式稿在停录后按说话人生成。处理失败时，可从档案「重试处理」或改用「仅区分说话人」。
 
-本地区分使用 `sherpa-onnx-node`、Pyannote 和 ERes2Net。首次使用会下载并校验约 47 MB 的模型，也可在侧栏提前准备。解包模型需要系统 `tar`。 [sherpa-onnx 说话人区分示例](https://github.com/k2-fsa/sherpa-onnx/blob/master/nodejs-addon-examples/README.md#speaker-diarization)
+### 会前准备说话人模型
+
+打开 **Meeting-Anywhere → 录音设置 → 本地说话人模型**，点击「准备模型」，可以在开会前下载 Pyannote 分段模型和 ERes2Net 声纹模型。首次使用说话人功能时，插件也会自动准备这两个模型，总下载量约 47 MB。准备好后，`sherpa-onnx-node` 会在 DSH 主机上区分说话人、匹配声纹。 [sherpa-onnx 说话人区分示例](https://github.com/k2-fsa/sherpa-onnx/blob/master/nodejs-addon-examples/README.md#speaker-diarization)
+
+设置页会显示正在下载哪个模型、使用哪个来源。插件先尝试 GitHub Releases，遇到连接或校验失败、连续 20 秒收不到数据时，会按下表顺序切换备用源。GitHub 的分段模型需要系统 `tar` 解包，表中的链接均提供可直接使用的 ONNX 文件。
+
+| 模型 | 备用下载源（依次尝试） | 保存时使用的文件名 |
+| --- | --- | --- |
+| Pyannote 分段模型 | [ModelScope](https://modelscope.cn/models/pengzhendong/sherpa-onnx-pyannote-segmentation-3-0/resolve/8a675ffbb56eed3748a7b9ca0f2b28efbb15ffeb/model.onnx) → [HF-Mirror](https://hf-mirror.com/csukuangfj/sherpa-onnx-pyannote-segmentation-3-0/resolve/9403a6902bb58e3d5ae8c7e77c3422de279db2e0/model.onnx) | `pyannote-segmentation-3.0.onnx` |
+| ERes2Net 声纹模型 | [ModelScope](https://modelscope.cn/models/fuyuantech/sherpa-onnx-diarization/resolve/41df6df13f372149cc38a7cfbbc1dcfae6b70c50/3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx) → [GH-Proxy](https://gh-proxy.com/https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx) → [HF-Mirror](https://hf-mirror.com/csukuangfj/speaker-embedding-models/resolve/7829dca2f727a909e19d85983779c16db91a8f98/3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx) | `speaker-eres2net.onnx` |
+
+**离线准备**时，在联网设备上从表中各下载一个模型，按对应文件名放入 DSH 主机的 `Meeting-Anywhere/.dsh-meeting/models/`，再点击「准备模型」。插件逐个检查文件大小和 SHA-256，重试时只下载缺失或损坏的模型。
 
 ## 记住熟悉的声音
 
@@ -104,7 +115,7 @@ Meeting-Anywhere/
 
 ## 开发与打包
 
-仓库包含 0.2.3 的可运行 JavaScript。`npm test` 检查发布文件与 JavaScript 语法，`npm run pack:release` 将安装包生成到本地 `dist/`。
+仓库包含 0.2.4 的可运行 JavaScript。`npm test` 检查发布文件与 JavaScript 语法，`npm run pack:release` 将安装包生成到本地 `dist/`。
 
 ```sh
 npm test

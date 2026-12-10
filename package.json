@@ -1,6 +1,6 @@
 {
   "name": "dsh-meeting-anywhere",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Meeting recording, local speaker diarization, transcription, and reports for DeepSeek Harness",
   "repository": {
     "type": "git",
@@ -27,6 +27,7 @@
     "lib/window-plan.js",
     "lib/report.js",
     "lib/speakers.js",
+    "lib/model-download.js",
     "lib/speaker-worker.js",
     "lib/transcript.js",
     "lib/wave.js",
