@@ -8,31 +8,32 @@
 
 ## 录下第一场会议
 
-`dsh-meeting-anywhere` 支持 DSH `0.2.2-rc.2` 及以上版本的桌面端和 Web 端。
+`dsh-meeting-anywhere` 0.2.6 适用于 DSH `0.3.0-rc.1` 及以上版本的桌面端和 Web 端。如果还在用 DSH 0.2.x，请先升级 DSH。
 
 从 `dsh-meeting` 升级时，先卸载旧插件，再安装新包。新插件会重新挂载原来的 **Meeting-Anywhere**，继续使用已有的录音、声纹和会话历史。
 
 1. 在桌面端打开「插件 → 添加插件」，输入安装包的绝对路径并启用。Web 端需要 Node.js 24 或更新版本，通过 CLI 安装和启动。
 
    ```sh
-   dsh plugin --profile web add /absolute/path/to/dsh-meeting-anywhere-0.2.4.tgz
+   dsh plugin --profile web add /absolute/path/to/dsh-meeting-anywhere-0.2.6.tgz
    dsh web
    ```
 
-2. 从左侧打开自动创建的 **Meeting-Anywhere**。在「录音处理」中选择「区分说话人并转写」或「仅区分说话人」。默认区分并转写，使用 DeepSeek 官方 ASR 和「设置 → 模型 → DeepSeek」里的官方 API Key。也可以在「录音设置」里选择自定义 ASR。
+2. 从左侧工作区列表上方打开 **Meeting-Anywhere**。在「录音处理」中选择「区分说话人并转写」或「仅区分说话人」。默认区分并转写，使用 DeepSeek 官方 ASR。窄屏下点击页首的设置图标，即可跳到录音设置。
 3. 点击「新建会议会话」，打开输入框上方的「录音转写」，允许访问麦克风并开始录音。Web 页面需通过 localhost 或 HTTPS 打开。停录并处理完成后，从「录音档案」进入详情。
 
 ## 设置转写服务和总结模型
 
-打开 **Meeting-Anywhere → 录音设置**，可以分别选择把录音转成文字的服务，以及根据转写撰写纪要的模型。
+打开 **Meeting-Anywhere → 模型与服务**，可以分别选择把录音转成文字的服务，以及根据转写撰写纪要的模型。
 
+- 使用 DeepSeek 官方 ASR 时，在 DSH「设置 → 模型 → DeepSeek」中填写官方 API Key。插件通过 DSH 鉴权服务读取密钥，只有配置的 API 地址与官方转写服务同源时才能共用该密钥。
 - 在「语音转写服务（ASR）」选择「自定义 ASR」，输入 DSH 主机可以访问的完整转写端点，例如 `http://127.0.0.1:8000/v1/audio/transcriptions`。按服务要求填写模型 ID 和 Key，再点击「保存转写服务」。实时预览、停录后的转写和导入录音都会使用所选服务。
 - 自定义端点须接受 `multipart/form-data` 格式的 HTTP POST 请求。插件通过 `file` 字段发送 WAV，填写模型 ID 时会附上 `model` 字段。服务应返回带 `text` 字符串的 JSON 对象，例如 `{"text":"会议开始"}`。需要鉴权时，插件以 Bearer 方式发送 Key。免鉴权服务可留空。Key 保存在 DSH 凭据库，设置页只显示保存状态。更换端点后，按新服务的要求重新填写 Key。
 - 在「总结模型」选择 DSH 已配置的供应商和模型 ID，选择会自动保存，并在下次生成或重新生成报告时生效。添加 Custom model API 后，可点击「刷新模型列表」。选择「跟随 DSH 默认模型」即可使用普通会话的默认模型。
 
 ## 导入已有录音
 
-手机里已有会议录音时，打开 **Meeting-Anywhere → 录音档案 → 上传录音**，选择音频文件。插件按导入时的本地日期归档，用文件名作为录音标题。你可以在详情页改名。
+手机里已有会议录音时，点击 **Meeting-Anywhere** 页首的「上传录音」，选择音频文件。插件按导入时的本地日期归档，用文件名作为录音标题。你可以在详情页改名。
 
 导入沿用当前的「录音处理」和「预计说话人数」设置。「仅区分说话人」在 DSH 主机本地处理。选择「区分说话人并转写」后，还会调用所选的 ASR 服务，完成后可引用转写或生成总结。
 
@@ -42,7 +43,9 @@
 
 ### 找到那一句
 
-录音详情分别列出说话人数和发言段数。试听各位说话人的发言片段，对照带时间的转写确认原话。你可以补上说话人的名字，给录音改名，或下载音频和转写。留空保存录音名称可恢复按录音时间显示。
+在「录音档案」中打开一场会议，找到「会议转写稿」。切到「对话」，按发言顺序和时间戳找到那句「我来跟进」，再试听发言片段，确认是谁接下了任务。切到「纯文本」，就能选中并复制整篇转写。
+
+录音详情还会列出说话人数和发言段数。你可以补上说话人的名字，给录音改名，或下载音频和转写。留空保存录音名称可恢复按录音时间显示。
 
 ### 给没到场的人一份纪要
 
@@ -91,7 +94,9 @@
 
 ## 本地档案
 
-工作区位于 `$DSH_HOME/Meeting-Anywhere`，未设置 `DSH_HOME` 时使用 `~/.dsh/Meeting-Anywhere`。麦克风录音以开始时的浏览器时区归档，跨过午夜也归在开始的日期。档案以 ISO 格式保存 UTC 起止时间，并记录原时区。
+**Meeting-Anywhere** 页首会显示录音总数和累计时长。点击「工作区目录」可查看 DSH 主机上的保存路径。工作区位于 `$DSH_HOME/Meeting-Anywhere`，未设置 `DSH_HOME` 时使用 `~/.dsh/Meeting-Anywhere`。
+
+麦克风录音以开始时的浏览器时区归档，跨过午夜也归在开始的日期。档案以 ISO 格式保存 UTC 起止时间，并记录原时区。
 
 ```text
 Meeting-Anywhere/
@@ -115,7 +120,7 @@ Meeting-Anywhere/
 
 ## 开发与打包
 
-仓库包含 0.2.4 的可运行 JavaScript。`npm test` 检查发布文件与 JavaScript 语法，`npm run pack:release` 将安装包生成到本地 `dist/`。
+仓库包含 0.2.6 的可运行 JavaScript。`npm test` 检查发布文件与 JavaScript 语法，`npm run pack:release` 将安装包生成到本地 `dist/`。
 
 ```sh
 npm test

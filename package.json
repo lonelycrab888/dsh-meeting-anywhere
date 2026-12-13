@@ -1,6 +1,6 @@
 {
   "name": "dsh-meeting-anywhere",
-  "version": "0.2.4",
+  "version": "0.2.6",
   "description": "Meeting recording, local speaker diarization, transcription, and reports for DeepSeek Harness",
   "repository": {
     "type": "git",
@@ -52,21 +52,19 @@
   },
   "engines": {
     "node": ">=24.0.0",
-    "dsh": ">=0.2.2-rc.2"
+    "dsh": ">=0.3.0-rc.1"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
     "zod": "4.6.7"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-experimental-speech-to-text": ">=0.2.2-rc.2",
-    "@deepseek-ai/dsh-experimental-speech-to-text-sensevoice": ">=0.2.2-rc.2",
-    "@deepseek-ai/dsh-credentials": ">=0.2.2-rc.2",
-    "@deepseek-ai/dsh-home-paths": ">=0.2.2-rc.2",
-    "@deepseek-ai/dsh-launch-environment": ">=0.2.2-rc.2",
-    "@deepseek-ai/dsh-llm-deepseek": ">=0.2.2-rc.2",
-    "@deepseek-ai/dsh-llm-deepseek-api-key": ">=0.2.2-rc.2",
-    "@deepseek-ai/dsh-typert-protocol": ">=0.2.2-rc.2"
+    "@deepseek-ai/dsh-experimental-speech-to-text": ">=0.3.0-rc.1",
+    "@deepseek-ai/dsh-experimental-speech-to-text-sensevoice": ">=0.3.0-rc.1",
+    "@deepseek-ai/dsh-credentials": ">=0.3.0-rc.1",
+    "@deepseek-ai/dsh-home-paths": ">=0.3.0-rc.1",
+    "@deepseek-ai/dsh-deepseek-auth": ">=0.3.0-rc.1",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.3.0-rc.1"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh-experimental-speech-to-text": {
@@ -81,13 +79,7 @@
     "@deepseek-ai/dsh-home-paths": {
       "optional": true
     },
-    "@deepseek-ai/dsh-launch-environment": {
-      "optional": true
-    },
-    "@deepseek-ai/dsh-llm-deepseek": {
-      "optional": true
-    },
-    "@deepseek-ai/dsh-llm-deepseek-api-key": {
+    "@deepseek-ai/dsh-deepseek-auth": {
       "optional": true
     },
     "@deepseek-ai/dsh-typert-protocol": {
