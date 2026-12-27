@@ -8,14 +8,16 @@
 
 ## 录下第一场会议
 
-`dsh-meeting-anywhere` 0.2.6 适用于 DSH `0.3.0-rc.1` 及以上版本的桌面端和 Web 端。如果还在用 DSH 0.2.x，请先升级 DSH。
+`dsh-meeting-anywhere` 0.2.7 适用于 DSH `0.3.0-rc.1` 及以上版本的桌面端和 Web 端。如果还在用 DSH 0.2.x，请先升级 DSH。
+
+v0.2.7 同时兼容 DSH 0.3 和 0.4 的工作区接口。使用同名安装包升级时，原来的录音、声纹和设置无需迁移。
 
 从 `dsh-meeting` 升级时，先卸载旧插件，再安装新包。新插件会重新挂载原来的 **Meeting-Anywhere**，继续使用已有的录音、声纹和会话历史。
 
 1. 在桌面端打开「插件 → 添加插件」，输入安装包的绝对路径并启用。Web 端需要 Node.js 24 或更新版本，通过 CLI 安装和启动。
 
    ```sh
-   dsh plugin --profile web add /absolute/path/to/dsh-meeting-anywhere-0.2.6.tgz
+   dsh plugin --profile web add /absolute/path/to/dsh-meeting-anywhere-0.2.7.tgz
    dsh web
    ```
 
@@ -120,7 +122,7 @@ Meeting-Anywhere/
 
 ## 开发与打包
 
-仓库包含 0.2.6 的可运行 JavaScript。`npm test` 检查发布文件与 JavaScript 语法，`npm run pack:release` 将安装包生成到本地 `dist/`。
+仓库包含 0.2.7 的可运行 JavaScript。`npm test` 检查发布文件与 JavaScript 语法，`npm run pack:release` 将安装包生成到本地 `dist/`。
 
 ```sh
 npm test

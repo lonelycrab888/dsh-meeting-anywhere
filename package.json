@@ -1,6 +1,6 @@
 {
   "name": "dsh-meeting-anywhere",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "Meeting recording, local speaker diarization, transcription, and reports for DeepSeek Harness",
   "repository": {
     "type": "git",
